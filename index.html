@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive research workspace for NF-κB pathway exploration, molecular docking and phytochemical lead prioritization.">
+<title>PhytoSignal</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/3Dmol-min.js"></script>
+<script defer src="assets/jspdf.umd.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a href="#home" class="brand"><span class="logo" data-icon="molecule"></span><span>Phyto<span>Signal</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Overview</a><a href="#discovery">Discovery</a><a href="#screening">Screening</a><a href="#validation">Validation</a><a href="#report">Report</a>
+    </nav>
+    <span id="engine" class="engine"><i></i> Reference demo</span>
+  </div>
+</header>
+<main id="main" class="wrap">
+<section id="home" data-page>
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> PhytoSignal</div>
+      <h1>From Computation<br>to <em>Cell.</em></h1>
+      <p class="hero-lead">Phytochemical Control of NF-κB-Mediated Macrophage Inflammation</p>
+      <p class="muted">Follow three plant-derived compounds from target discovery through molecular docking to computational lead prioritization.</p>
+      <div class="actions"><a class="button primary" href="#discovery">Start discovery</a><button type="button" data-reference>Explore reference run</button></div>
+      <div class="status" id="home-status" role="status"></div>
+    </div>
+    <figure class="hero-figure">
+      <span class="figure-top">STRUCTURAL BIOLOGY <b>●</b></span>
+      <img src="assets/kinase-trace.webp" alt="Colour-coded backbone trace derived from IKKβ structure 4KIK, chain B">
+      <figcaption><span><b>IKKβ kinase domain</b><small>Coordinate-derived Cα trace</small></span><a href="https://www.rcsb.org/structure/4KIK" target="_blank" rel="noopener">PDB 4KIK</a></figcaption>
+    </figure>
+  </div>
+  <div class="module-head"><div><p class="eyebrow">THE RESEARCH WORKFLOW</p><h2>Three connected modules</h2></div><span class="muted">Discovery · Screening · Validation</span></div>
+  <div class="grid three module-grid">
+    <a href="#discovery" class="card module teal"><span class="tile" data-icon="molecule"></span><small>MODULE 01</small><h3>Phytochemical Discovery &amp; Target Identification</h3><p>Explore plant compounds, human targets, protein sequences and the NF-κB pathway.</p></a>
+    <a href="#screening" class="card module violet"><span class="tile" data-icon="flask"></span><small>MODULE 02</small><h3>Multi-Parameter Computational Screening</h3><p>Review saved poses, calculated affinities and molecular descriptors.</p></a>
+    <a href="#validation" class="card module gold"><span class="tile" data-icon="chart"></span><small>MODULE 03</small><h3>Structural Validation, Novelty &amp; Lead Prioritization</h3><p>Inspect pose geometry, record literature evidence and compare candidates.</p></a>
+  </div>
+  <aside class="notice"><strong>Evidence standard</strong><p>Docking scores, predicted contacts and prioritization are computational hypotheses. Cellular validation is a future step in this project.</p></aside>
+</section>
+<section id="discovery" data-page hidden>
+  <div class="page-head"><p class="eyebrow">MODULE 01 · DISCOVERY</p><h1>Phytochemical Discovery &amp; Target Identification</h1><p>Select a compound, inspect a human protein target and explore the NF-κB pathway.</p></div>
+  <h2>Phytochemical library</h2><div class="grid three" id="compounds"></div>
+  <div class="grid two roomy">
+    <article class="card"><h2>Protein sequence</h2><label>Reference target <select id="target"><option value="ikk">IKKβ · IKBKB · O14920</option><option value="rela">NF-κB p65 · RELA · Q04206</option></select></label><p id="target-info" class="muted"></p><div class="actions"><button type="button" id="sample-fasta">Load sample FASTA</button><button type="button" id="live-fasta">Retrieve from UniProt</button><button type="button" id="download-fasta">Save FASTA</button></div><label>Upload a custom protein FASTA <input type="file" id="fasta-file" accept=".fasta,.fa,.faa,.txt"></label><p id="sequence-origin" class="accent" role="status"></p><div id="sequence" class="sequence"></div><div class="legend"><span class="aa a0">Hydrophobic</span><span class="aa a1">Polar</span><span class="aa a2">Basic</span><span class="aa a3">Acidic</span><span class="aa a4">Other</span></div><p id="composition" class="muted"></p></article>
+    <article class="card"><h2>3D structure explorer</h2><div id="target-view" class="viewer" aria-label="Rotate the target protein with dragging"></div><p class="muted" id="structure-note"></p><div class="actions"><button id="retrieve-pdb" type="button">Retrieve reference PDB</button><button id="download-pdb" type="button">Save PDB</button><a id="rcsb" target="_blank" rel="noopener" class="button">RCSB record</a></div><label>Inspect an uploaded PDB <input type="file" id="discovery-pdb" accept=".pdb"></label><p class="status" id="structure-status" role="status"></p></article>
+  </div>
+  <article class="card roomy"><h2>Canonical NF-κB pathway</h2><div class="pathway" id="pathway"><button type="button" data-step="0">Receptor signal</button><button type="button" data-step="1">IKK complex</button><button type="button" data-step="2">IκBα degradation</button><button type="button" data-step="3">NF-κB in nucleus</button><button type="button" data-step="4">Gene expression</button></div><p id="path-text" class="muted"></p><div class="actions"><a class="button" href="https://www.kegg.jp/pathway/hsa04064" target="_blank" rel="noopener">KEGG pathway</a><a class="button" href="https://string-db.org/network/9606.ENSP00000429075" target="_blank" rel="noopener" id="string-link">STRING associations</a><a class="button" href="https://cb.imsc.res.in/imppat/" target="_blank" rel="noopener">IMPPAT plant database</a></div></article>
+  <div class="actions roomy"><button type="button" id="carry" class="primary">Continue to screening</button></div>
+</section>
+<section id="screening" data-page hidden>
+  <div class="page-head"><p class="eyebrow">MODULE 02 · SCREENING</p><h1>Multi-Parameter Computational Screening</h1><p>Load a saved docking run and inspect the predicted poses and compound properties.</p></div>
+  <div id="mode-note" class="notice" role="status"></div>
+  <div class="grid two roomy">
+  <article class="card"><h2>About the reference run</h2><p>Compare curcumin, quercetin and EGCG using the same IKKβ structure (4KIK, chain B). Load the saved run to inspect poses and compare scores.</p><p class="muted">This public demo displays existing results. It does not run new docking jobs. Changing the protein in Discovery only changes the structure you explore there.</p><a href="https://www.rcsb.org/structure/4KIK" target="_blank" rel="noopener">View 4KIK at RCSB PDB ↗</a></article>
+  <article class="card"><h2>Analysis data</h2><p class="muted">Review a saved demonstration run or import a PhytoSignal result JSON exported from the local app.</p><div class="actions"><button type="button" data-reference>Load reference Vina run</button></div><label>Import run <input type="file" id="import-run" accept=".json"></label><p class="status" id="result-origin" role="status"></p>
+  <h3 class="roomy">ADMET &amp; toxicity evidence</h3><p class="muted">Use a linked predictor and record its endpoint, value and source for the selected ligand. RDKit descriptors and PAINS alerts are displayed with docking results.</p><div class="actions"><a class="button" href="https://www.swissadme.ch/" target="_blank" rel="noopener">SwissADME</a><a class="button" href="https://biosig.lab.uq.edu.au/pkcsm/" target="_blank" rel="noopener">pkCSM</a><a class="button" href="https://tox.charite.de/protox3/" target="_blank" rel="noopener">ProTox</a></div>
+  <button type="button" id="copy-smiles">Copy selected SMILES</button><label>Prediction evidence <textarea id="admet-note" rows="3" placeholder="Endpoint, result, tool/version and date"></textarea></label><p id="admet-status" class="status" role="status"></p></article>
+  </div>
+  <div id="screen-result" hidden>
+    <article class="card roomy comparison" id="compare-panel" hidden>
+      <h2>Compare candidates</h2><p class="muted">Compare the first docking pose for two ligands under the same run settings.</p>
+      <div class="grid two compact"><label>First compound<select id="compare-a"></select></label><label>Second compound<select id="compare-b"></select></label></div>
+      <p id="compare-gap" class="gap-note" aria-live="polite"></p><div id="compare-table" class="table-wrap"></div>
+      <p id="compare-residues"></p><div class="actions"><button id="inspect-a" type="button"></button><button id="inspect-b" type="button"></button></div>
+    </article>
+    <div class="grid two roomy"><article class="card"><h2>Comparative affinity</h2><div id="affinity-chart"></div><p class="muted">Top pose per ligand, kcal/mol. More negative means a more favourable Vina score under this run’s settings.</p></article><article class="card"><h2>Drug-likeness</h2><div id="properties" class="table-wrap"></div></article></div>
+    <article class="card roomy"><h2>Docked protein–ligand complex</h2><div class="grid two compact"><label>Ligand <select id="pose-ligand"></select></label><label>Pose <select id="pose-index"></select></label></div><div id="pose-view" tabindex="-1" class="viewer large"></div><div class="actions"><button type="button" id="save-poses">Save all poses (PDBQT)</button><button type="button" id="save-pose-sdf">Save selected pose (SDF)</button><button type="button" id="save-receptor">Save prepared receptor</button><a class="button primary" href="#validation">Inspect validation</a></div></article>
+  </div>
+</section>
+<section id="validation" data-page hidden>
+  <div class="page-head"><p class="eyebrow">MODULE 03 · VALIDATION</p><h1>Structural Validation, Novelty &amp; Intelligent Lead Prioritization</h1><p>Inspect the docking geometry, evaluate supporting literature and document a provisional lead.</p></div>
+  <div id="validation-empty" class="notice">Load a docking analysis to inspect its geometry and compare candidates. <a href="#screening">Open screening</a></div>
+  <div class="grid two" id="validation-data" hidden>
+    <article class="card"><h2>Pose geometry</h2><div id="geometry"></div><p class="muted">Contacts use 4 Å. Candidate hydrogen bonds use typed donor/acceptor geometry and a D–H···A angle of at least 120°. Heavy-atom pairs below 1.8 Å are flagged. These checks do not establish stability.</p><div class="viewer" id="validation-view" aria-label="Current docking pose and binding pocket"></div><a href="#screening" class="button">Choose another pose</a></article>
+    <article class="card"><h2>Lead prioritization</h2><p class="muted">The score weights the top-pose affinity and Lipinski compliance. Weights sum to 100%. Change the weight to see the effect on ranking.</p><label>Affinity weight <output id="weight-out"></output><input type="range" id="weight" min="0" max="100" value="70"></label><div id="ranks" class="table-wrap"></div><label>Provisional lead <select id="lead"></select></label><p id="lead-msg" class="muted"></p></article>
+  </div>
+  <div class="grid two roomy"><article class="card"><h2>Literature &amp; novelty</h2><p class="muted">Search PubMed by compound, target and pathway. Record comparison compounds, relevant PMIDs and the research gap you identified. An empty search does not establish novelty.</p><div class="actions"><a class="button" id="pubmed" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">Search PubMed</a><button type="button" id="find-literature">Find recent literature</button></div><div id="literature-results" aria-live="polite"></div><label>Evidence and novelty notes <textarea id="novelty" rows="4" placeholder="Citation, key result and relevance to this run"></textarea></label></article>
+  <article class="card"><h2>Structural stability</h2><p class="muted">Import a measured RMSD time series exported from a molecular-dynamics analysis. Use the header <code>time_ps,rmsd_angstrom</code>.</p><label>Simulation CSV <input type="file" id="md-file" accept=".csv"></label><p id="md-status" class="status" role="status"></p><div id="md-chart"></div></article></div>
+  <div class="actions roomy"><a class="button primary" href="#report">Open research report</a></div>
+</section>
+<section id="report" data-page hidden>
+  <div class="page-head"><p class="eyebrow">RESEARCH REPORT</p><h1>Integrated research report</h1><p>Review the inputs, numerical outputs and evidence recorded across all three modules.</p></div>
+  <div class="actions export"><button class="primary" type="button" id="pdf">Download PDF</button><button type="button" id="csv">Download CSV</button><button type="button" id="json">Export run JSON</button></div>
+  <article class="card roomy" id="report-body"></article>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><span>PhytoSignal</span></div></footer>
+</body>
+</html>
